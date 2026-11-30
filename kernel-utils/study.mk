@@ -7,7 +7,7 @@ HOST_DEPS := build-essential gcc-11 bc bison flex libncurses-dev libssl-dev \
  e2fsprogs util-linux mmdebstrap libarchive-tools uidmap debian-archive-keyring \
  qemu-system-x86 qemu-utils gdb-multiarch python3
 
-.PHONY: source kernel-config kernel keys check-linux check-kernel skels lab stage test
+.PHONY: source kernel-config kernel keys check-linux check-kernel skels lab stage test boot-gui
 
 check-linux:
 	bash scripts/check-linux.sh
@@ -47,6 +47,16 @@ stage: check-linux
 test:
 	python3 -B tests/test_workflow.py -v
 
+# Lab 04: keys typed in the QEMU window reach the emulated PS/2 keyboard (IRQ 1).
+# The serial console and the QEMU monitor (Ctrl-A c) stay in this terminal.
+boot-gui: check-linux
+	@if [ -z "$$DISPLAY$$WAYLAND_DISPLAY" ]; then \
+		echo "error: no graphical display. Run make boot-gui from the Ubuntu desktop terminal,"; \
+		echo "       or use make boot and the QEMU monitor's sendkey command instead."; \
+		exit 1; \
+	fi
+	$(MAKE) boot QEMU_CONSOLE_ARGS="-serial mon:stdio"
+
 clean distclean: check-linux check-output-path
 .PHONY: check-output-path
 check-output-path:
@@ -64,6 +74,7 @@ study-help:
 	@echo "  make stage LAB=name  Stage already-built lab files without compiling"
 	@echo "  make update-image    Install rebuilt modules and overlay; preserve guest data"
 	@echo "  make test            Run isolated, unprivileged workflow tests"
+	@echo "  make boot-gui        Boot with a QEMU window for PS/2 keyboard input; console stays here"
 	@echo "  make boot DISK=/absolute/path/to/disk.img   Attach an existing raw disk"
 	@echo "  make rebuild EXTRA_PACKAGES=package1,package2   Build a fresh guest; back up the old disk"
 	@echo "  Copy local.mk.example to local.mk for persistent local settings."

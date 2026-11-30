@@ -51,6 +51,13 @@ study guest is x86-64, and the binary is built on the Ubuntu VM since the guest
 has no compiler. `README.md` is a Korean study guide and `Makefile` is the same
 local addition as in Lab 02.
 
+`templates/lab04-interrupts/` is copied from `tools/labs/templates/interrupts`
+at that commit. `kbd.c` and `Kbuild` are unchanged. `README.md` is a Korean
+study guide and `Makefile` is the same local addition as in Lab 02. Since keys
+typed on the serial console never reach the emulated PS/2 keyboard (IRQ 1),
+`study.mk` adds `make boot-gui`, which runs `make boot` with a QEMU window and
+keeps the serial console and monitor on the terminal (`-serial mon:stdio`).
+
 `scripts/generate_skels.py` is `tools/labs/templates/generate_skels.py` from
 the same commit. Its regex literals are raw strings to avoid escape warnings
 on newer Python. `scripts/make-skels.sh` wraps it like upstream `make skels`
