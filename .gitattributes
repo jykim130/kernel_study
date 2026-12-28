@@ -11,3 +11,4 @@ Makefile text eol=lf
 COPYING text eol=lf
 *.txt text eol=lf
 /kernel-utils/overlay/etc/motd text eol=lf
+makenode text eol=lf

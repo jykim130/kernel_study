@@ -54,3 +54,4 @@ git stash pop
 - [Lab 02. Kernel API](../templates/lab02-kernel-api/README.md)
 - [Lab 03. 문자 장치 드라이버](../templates/lab03-device-drivers/README.md)
 - [Lab 04. I/O 접근과 인터럽트](../templates/lab04-interrupts/README.md)
+- [Lab 05. 지연 작업](../templates/lab05-deferred-work/README.md)

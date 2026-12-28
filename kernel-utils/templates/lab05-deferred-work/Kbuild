@@ -1,0 +1,5 @@
+# Lists every task of this lab. 3-4-5-deferred keeps its kernel/ subdirectory,
+# which make skels would not find on its own, so this file is part of the template.
+obj-m += 1-2-timer/
+obj-m += 3-4-5-deferred/kernel/
+obj-m += 6-kthread/

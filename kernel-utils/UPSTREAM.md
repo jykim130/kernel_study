@@ -58,6 +58,21 @@ typed on the serial console never reach the emulated PS/2 keyboard (IRQ 1),
 `study.mk` adds `make boot-gui`, which runs `make boot` with a QEMU window and
 keeps the serial console and monitor on the terminal (`-serial mon:stdio`).
 
+`templates/lab05-deferred-work/` is copied from `tools/labs/templates/deferred_work`
+at that commit (`1-2-timer/`, `3-4-5-deferred/`, `6-kthread/`). Local changes:
+
+- `3-4-5-deferred/kernel/deferred.c` reads `READ_ONCE(p->task->__state)`
+  instead of `p->task->state`; Linux 5.14 renamed the `task_struct` field.
+  `work_handler()` also prints `current` so the guide can show that it runs in a
+  kworker thread (its skeleton marker becomes `TODO 3/5`).
+- `1-2-timer/timer.c` prints the `size_t` counter with `%zu` instead of `%d`.
+- `3-4-5-deferred/user/Makefile` drops `-m32` like Lab 03.
+- A top-level `Kbuild` lists the three tasks. `make skels` only discovers
+  `<task>/Kbuild` one level down and would miss `3-4-5-deferred/kernel/`.
+
+`README.md` is a Korean study guide and `Makefile` is the same local addition
+as in Lab 02.
+
 `scripts/generate_skels.py` is `tools/labs/templates/generate_skels.py` from
 the same commit. Its regex literals are raw strings to avoid escape warnings
 on newer Python. `scripts/make-skels.sh` wraps it like upstream `make skels`
